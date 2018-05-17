@@ -2,8 +2,6 @@ Fluent使用中的参数设定经验
 
 在受壁面限制的流动中，因为壁面附件流场变量的梯度较大，所以壁面对湍流计算的影响很大，因此在壁面附件要进行特殊处理。一种办法是用半经验公式将自由流中的湍流与壁面附件的流动连接起来，这种方法被称为壁面函数法。另一种方法是通过在壁面附近加密网格，同时调整湍流模型以包含壁面附件低雷诺数流动的影响，这种方法称为近壁模型法。
  
-当在数据库中的物理属性找不到我们所需要的物质的物理参数时，可以根据相关资料直接在图1-47的Name文本框中输入相应物质的名称，并在Properties对应的选项中填入已知参数值，添加一个新物质。
- 
 因为使用了湍流模型，所以还要求设置入口的湍流参数，从湍流参数的指定方式（Specification Method）下拉列表中选择湍流强度和水力直径。关于湍流入口参数的设置一般都是经验性质的，这个参数的设置一般影响一定范围内的流动参数分布。
  
 Outflow其物理意义是充分发展，Under-Relaxation Factor选项表示所求解的控制方程和一些变量的松弛因子。
@@ -14,13 +12,11 @@ Outflow其物理意义是充分发展，Under-Relaxation Factor选项表示所�
  
 PISO: pressureimplicit split operator, SIMPLE系列算法计算过程大致分为两步：预估步和校正步，显式修正步。SIMPLE和SIMPLEC算法常被用于定常流动的计算，PISO算法虽也可以用来计算定常流动，但更常用于计算非定常流动以及网格偏斜较为严重的情况。
  
-密度基求解方法是针对可压缩流动而设计的，
+密度基求解方法是针对可压缩流动而设计的，虽然Density Based求解器更适合求解可压缩流动问题，但是Pressure Based耦合求解器也很适合求解带有激波的高速空气动力问题，在GradientOption下的Green-Gauss Node Based，基于节点的高斯克林函数求梯度的方法比基于控制体中心的精度要高，特别适合分结构化网格，可以更为精确地计算升阻力
  
-虽然Density Based求解器更适合求解可压缩流动问题，但是Pressure Based耦合求解器也很适合求解带有激波的高速空气动力问题，在GradientOption下的Green-Gauss Node Based，基于节点的高斯克林函数求梯度的方法比基于控制体中心的精度要高，特别适合分结构化网格，可以更为精确地计算升阻力
- 
-Density选择ideal-gas，在Viscosity右侧选择sutherland，选择三系数方法，用Sutherland定律求粘性非常适合可压缩流动。在Specification Method右侧下拉框中选择Turbulent ViscosityRatio为10的默认设置，对于外部绕流，粘度比通常为1~10之间。
- 
-对高阶差分格式推荐较低的松弛因子，在explicit relaxation factors下的Momentum和Pressure为0.5.
+**Density选择ideal-gas，在Viscosity右侧选择sutherland**，选择三系数方法，用Sutherland定律求粘性非常适合可压缩流动。在Specification Method右侧下拉框中选择Turbulent ViscosityRatio为10的默认设置，****对于外部绕流，粘度比通常为1~10之间****。
+
+对高阶差分格式推荐较低的松弛因子，在explicit relaxation factors下的Momentum和Pressure为0.5**.
  
 执行Full Multigrid（FMG）初始化，FMG初始化可以使初场更为合理，容易在较大的库郎数下启动，可以在较小的迭代次数内获得收敛
  
