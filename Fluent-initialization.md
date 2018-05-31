@@ -1,0 +1,9 @@
+初始化目的是给边界或区域指定初始值
+
+Standared Initialization：通过initial value 列表中各参数的值进行计算域的初始化
+
+Hybrid Initialization: 收集用户的边界信息，通过拉普拉斯方程求解计算域中的速度场和压力场初始值，对于其他的物理量则自动基于区域平均差值获得
+
+Full Multigrid Initialization(FMG):常用于复杂的流动情况，如旋转机械中复杂的流动问题，扩张管或螺旋管中的流动问题。FMG能沟通通过最小的计算成本获得最好的初值近似。目前FMG只能用于稳态计算
+
+Patch: 在初始化过程中，有时候需要针对某一局部区域进行特殊指定，需要用的Patch，在进行Pathc前需先进行全局初始化，不然无法激活Patch按钮。
